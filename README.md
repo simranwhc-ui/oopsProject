@@ -14,7 +14,7 @@ A polished course-learning portal built with Python, OOP and Streamlit. Data is 
 2. Install dependencies with `pip install -r requirements.txt`.
 3. Configure the admin invitation key in `.streamlit/secrets.toml`, then start the dashboard:
 
-Configure the admin invitation key locally in `.streamlit/secrets.toml` before starting the app. Do not commit this file. Alternatively, set the `AURELIA_ADMIN_KEY` environment variable, which takes precedence over Streamlit secrets.
+Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and replace the placeholder with a private admin invitation key before starting the app. Never commit `.streamlit/secrets.toml`. Alternatively, set the `AURELIA_ADMIN_KEY` environment variable, which takes precedence over Streamlit secrets.
 
 Run the app with `streamlit run project.py`.
 
@@ -38,4 +38,4 @@ This app is intended for local demos and coursework; for real production use, re
 
 There is no hardcoded administrator login. Open **Create account**, choose **Administrator**, and enter the invitation key configured in `.streamlit/secrets.toml` (or in the `AURELIA_ADMIN_KEY` environment variable). The invitation key is used only to authorize administrator registration. After creating the account, the app signs the administrator in and opens the admin dashboard. On later visits, sign in with that administrator account's email and password.
 
-Account records are kept in `data/users.json`; passwords are stored as hashes, not readable passwords. Do not commit `data/users.json` or `.streamlit/secrets.toml` when sharing this local project.
+Account records and course activity are kept in local JSON files under `data/`; passwords are stored as hashes, not readable passwords. Runtime JSON data and uploaded files are excluded from Git so private account details and learning materials are not published. The app creates its data files automatically when needed.
